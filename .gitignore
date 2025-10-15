@@ -1,0 +1,55 @@
+# Unity generated folders
+[Ll]ibrary/
+[Ll]ogs/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Unity cache/artifacts
+[Bb]ee/
+[Aa]rtifacts/
+[Ss]criptAssemblies/
+[Uu]serSettings/
+[Ss]haderCache/
+
+# Crash/lock files
+sysinfo.txt
+*.stacktrace
+[Tt]emp*/
+**/UnityLockfile
+
+# IDE files
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Rider/JetBrains
+.idea/
+*.sln.iml
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Package manager cache (keep manifest and lock)
+# Do NOT ignore Packages/manifest.json or Packages/packages-lock.json
