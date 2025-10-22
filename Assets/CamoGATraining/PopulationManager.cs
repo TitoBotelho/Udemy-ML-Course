@@ -34,6 +34,7 @@ public class PopulationManager : MonoBehaviour
             go.GetComponent<DNA>().r = Random.Range(0f, 1f);
             go.GetComponent<DNA>().g = Random.Range(0f, 1f);
             go.GetComponent<DNA>().b = Random.Range(0f, 1f);
+            go.GetComponent<DNA>().s = Random.Range(0.1f, 0.3f);
             population.Add(go);
         }
     }
@@ -47,11 +48,21 @@ public class PopulationManager : MonoBehaviour
         DNA dna1 = parent1.GetComponent<DNA>();
         DNA dna2 = parent2.GetComponent<DNA>();
 
-        //swap parent dna
-        offspring.GetComponent<DNA>().r = Random.Range(0, 10) < 5 ? dna1.r : dna2.r;
-        offspring.GetComponent<DNA>().g = Random.Range(0, 10) < 5 ? dna1.g : dna2.g;
-        offspring.GetComponent<DNA>().b = Random.Range(0, 10) < 5 ? dna1.b : dna2.b;
+        if (Random.Range(0, 10) < 1) //mutacao de 50%
+        {
+            offspring.GetComponent<DNA>().r = Random.Range(0, 10) < 5 ? dna1.r : dna2.r;
+            offspring.GetComponent<DNA>().g = Random.Range(0, 10) < 5 ? dna1.g : dna2.g;
+            offspring.GetComponent<DNA>().b = Random.Range(0, 10) < 5 ? dna1.b : dna2.b;
+            offspring.GetComponent<DNA>().s = Random.Range(0, 10) < 5 ? dna1.s : dna2.s;
+        }
+        else
+        {
+            offspring.GetComponent<DNA>().r = Random.Range(0.0f, 1.0f);
+            offspring.GetComponent<DNA>().g = Random.Range(0.0f, 1.0f);
+            offspring.GetComponent<DNA>().b = Random.Range(0.0f, 1.0f);
+            offspring.GetComponent<DNA>().s = Random.Range(0.1f, 0.3f);
 
+        }
         return offspring;
     }
     
@@ -59,7 +70,7 @@ public class PopulationManager : MonoBehaviour
     {
         List<GameObject> newPopulation = new List<GameObject>();
         //Get rid of unfit individuals
-        List<GameObject> sortedList = population.OrderBy(o => o.GetComponent<DNA>().timeToDie).ToList();
+        List<GameObject> sortedList = population.OrderByDescending(o => o.GetComponent<DNA>().timeToDie).ToList();
 
         population.Clear();
 

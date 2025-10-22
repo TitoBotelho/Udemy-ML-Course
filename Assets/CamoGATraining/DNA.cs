@@ -9,6 +9,7 @@ public class DNA : MonoBehaviour
     public float r;
     public float g;
     public float b;
+    public float s;
     bool dead = false;
     public float timeToDie = 0;
     SpriteRenderer sRenderer;
@@ -31,6 +32,7 @@ public class DNA : MonoBehaviour
         sCollider = GetComponent<Collider2D>();
 
         sRenderer.color = new Color(r, g, b);
+        this.transform.localScale = new Vector3(s, s, s);
     }
 
 
